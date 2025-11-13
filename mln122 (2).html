@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Độc quyền & EVN: Góc nhìn Kinh tế chính trị</title>
+    <style>
+        /* CSS CƠ BẢN */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #d9534f; /* Màu đỏ chủ đạo */
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0;
+        }
+        h2 {
+            color: #0275d8; /* Màu xanh */
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-top: 30px;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #eee;
+            margin: 40px 0;
+        }
+        
+        /* THANH ĐIỀU HƯỚNG */
+        nav {
+            background-color: #333;
+            padding: 10px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        nav a:hover {
+            background-color: #555;
+        }
+
+        /* ĐỊNH DẠNG CHUNG */
+        section {
+            padding-top: 60px; /* Tạo khoảng đệm cho anchor link */
+            margin-top: -60px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .fact-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .fact-box strong {
+            color: #d9534f;
+        }
+        
+        /* TRANG 1: TRANG CHỦ */
+        #trang-1 .intro-text {
+            font-size: 1.1rem;
+            text-align: center;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        #trang-1 h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            border: none;
+            color: #555;
+        }
+        .cta-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #0275d8;
+            color: #ffffff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #025aa5;
+        }
+        .video-placeholder {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* TRANG 2: LÝ LUẬN */
+        .definition {
+            background-color: #e6f7ff;
+            border-left: 5px solid #0275d8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .distinction {
+            background-color: #fffbe6;
+            border-left: 5px solid #f0ad4e;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        /* TRANG 3: THỰC TIỄN */
+        .flowchart-placeholder {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .flowchart-placeholder div {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        .flowchart-arrow {
+            font-size: 1.5rem;
+            color: #888;
+        }
+        .highlight-red { color: #d9534f; font-weight: bold; }
+        .highlight-green { color: #5cb85c; font-weight: bold; }
+
+        /* TRANG 4: PHÂN TÍCH */
+        .analysis-positive {
+            border-left: 5px solid #5cb85c;
+            padding-left: 15px;
+            background: #f0fff0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .analysis-negative {
+            border-left: 5px solid #d9534f;
+            padding-left: 15px;
+            background: #fff0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .analysis-positive h3, .analysis-negative h3 {
+            margin-top: 0;
+        }
+
+        /* TRANG 5: TƯƠNG TÁC (LẬT THẺ) */
+        .flip-card-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 260px; /* Tăng chiều rộng một chút */
+            height: 200px; /* Tăng chiều cao một chút */
+            perspective: 1000px;
+            margin: 15px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column; /* Cho phép tiêu đề và nội dung */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        /* Mặt trước thẻ - Lầm tưởng (Màu vàng) */
+        .flip-card-front.myth {
+            background-color: #f0ad4e;
+            color: white;
+        }
+         /* Mặt trước thẻ - Câu hỏi (Màu xanh lá) */
+        .flip-card-front.question {
+            background-color: #5cb85c;
+            color: white;
+        }
+        .flip-card-front strong {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        /* Mặt sau thẻ - Sự thật/Đáp án (Màu xanh dương) */
+        .flip-card-back {
+            background-color: #0275d8;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .flip-card-back strong {
+            font-size: 1.1rem;
+            color: #fff;
+            border-bottom: 1px solid #fff;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        
+        /* TRANG 6: PHỤ LỤC */
+        #trang-6 .principles {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        #trang-6 .team {
+            background: #e6f7ff;
+            border: 1px solid #bce8f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+         #trang-6 .team li {
+            list-style-type: none;
+         }
+         #trang-6 .team strong {
+            color: #025aa5;
+         }
+
+        /* CHÂN TRANG */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#trang-1">Trang chủ</a>
+        <a href="#trang-2">Lý luận Mác-Lênin</a>
+        <a href="#trang-3">Thực tế EVN</a>
+        <a href="#trang-4">Phân tích 2 mặt</a>
+        <a href="#trang-5">Tương tác</a>
+        <a href="#trang-6">Phụ lục</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="trang-1">
+            <header>
+                <h1>EVN CÓ PHẢI "ĐỘC QUYỀN" KHÔNG?</h1>
+                <h2>Cùng phân tích trường hợp EVN qua lý luận Kinh tế chính trị Mác-Lênin.</h2>
+            </header>
+            
+            <p class="intro-text">
+                "Chúng ta đều dùng điện của EVN. Nhiều người gọi đây là 'độc quyền'.<br><br>
+                Nhưng 'độc quyền' trong sách Mác-Lênin và 'độc quyền' của EVN có giống nhau không? Độc quyền nhà nước vừa có lợi, vừa có hại như thế nào?<br><br>
+                Trang web này là sản phẩm sáng tạo của môn Kinh tế chính trị Mác-Lênin, sẽ giúp bạn trả lời những câu hỏi đó một cách rõ ràng nhất."
+            </p>
+
+            <div class="cta-buttons">
+                <a href="#trang-2" class="cta-button">Phần 1: Hiểu đúng lý luận Mác-Lênin ➔</a>
+                <a href="#trang-3" class="cta-button">Phần 2: Phân tích thực tế EVN ➔</a>
+            </div>
+
+            <div class="video-placeholder">
+                [Khung nhúng Video 1 phút]<br>
+                "Tại sao chúng ta cần phân tích EVN dưới góc độ Kinh tế chính trị?"
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="trang-2">
+            <h2>[Lý luận] Lý luận Mác-Lênin về Độc quyền</h2>
+
+            <h3>💡 Độc quyền là gì?</h3>
+            <div class="definition">
+                <p><strong>Định nghĩa ngắn gọn:</strong> Độc quyền là sự liên minh hoặc liên kết giữa các doanh nghiệp lớn, có khả năng tập trung và chi phối phần lớn việc sản xuất hoặc tiêu thụ một loại hàng hóa.</p>
+                <p><strong>Mục đích (trong CNTB):</strong> Áp đặt giá cả (bán cao, mua thấp) để thu lợi nhuận độc quyền cao.</p>
+            </div>
+
+            <h3>🏭 Nguyên nhân hình thành Độc quyền (Theo Lênin)</h3>
+            <p>Độc quyền không tự nhiên sinh ra, nó là kết quả tất yếu của cạnh tranh tự do.</p>
+            <ol>
+                <li>
+                    <strong>Tích tụ và Tập trung sản xuất:</strong><br>
+                    <em>Giải thích đơn giản:</em> Cạnh tranh ("cá lớn nuốt cá bé") khiến các doanh nghiệp nhỏ phá sản. Các doanh nghiệp lớn mạnh lên, mở rộng quy mô và liên kết lại với nhau.
+                </li>
+                <li>
+                    <strong>Sự phát triển của Khoa học - Kỹ thuật:</strong><br>
+                    <em>Giải thích đơn giản:</em> Các ngành công nghiệp nặng mới (điện, thép, đường sắt) đòi hỏi vốn đầu tư khổng lồ. Chỉ các liên minh tư bản lớn mới đủ sức đầu tư.
+                </li>
+                <li>
+                    <strong>Khủng hoảng kinh tế:</strong><br>
+                    <em>Giải thích đơn giản:</em> Các cuộc khủng hoảng quét sạch các doanh nghiệp yếu. Những doanh nghiệp sống sót "bắt tay" nhau để cùng thống trị.
+                </li>
+            </ol>
+
+            <h3>📈 Các hình thức (Level) của Độc quyền Tư nhân</h3>
+            <ul>
+                <li><strong>Level 1: Cartel (Các-ten): "Bạn bè"</strong><br>
+                    <em>Đặc điểm:</em> Các công ty chung (thỏa thuận) về giá cả, thị trường. Nhưng vẫn riêng về sản xuất (mỗi người tự làm). <em>Mức độ:</em> Liên kết lỏng lẻo nhất.
+                </li>
+                <li><strong>Level 2: Syndicate (Xanh-đi-ca): "Bạn chung đầu mối"</strong><br>
+                    <em>Đặc điểm:</em> Các công ty chung đầu vào (mua) và đầu ra (bán) qua một ban quản trị. Vẫn riêng về sản xuất.
+                </li>
+                <li><strong>Level 3: Trust (Tờ-rớt): "Về chung một nhà"</strong><br>
+                    <em>Đặc điểm:</em> Chung tất cả: sản xuất, tài chính, pháp lý. Các chủ cũ trở thành cổ đông chung. <em>Mức độ:</em> Liên kết rất chặt chẽ.
+                </li>
+                <li><strong>Level 4: Concern (Công-xéc-xi-om): "Một hệ sinh thái"</strong><br>
+                    <em>Đặc điểm:</em> Một tập đoàn tài chính khổng lồ thâu tóm, kiểm soát các doanh nghiệp ở nhiều ngành khác nhau (công nghiệp, ngân hàng, bảo hiểm, vận tải...).
+                </li>
+            </ul>
+
+            <h3>🔑 Điểm mấu chốt: Phân biệt 2 loại Độc quyền</h3>
+            <div class="distinction">
+                Trang web này sẽ phân tích sự khác biệt căn bản giữa:
+                <ul>
+                    <li><strong>Độc quyền Tư nhân (Lênin phân tích):</strong>
+                        <ul>
+                            <li>Sở hữu: Tư nhân.</li>
+                            <li>Mục tiêu: Tối đa hóa lợi nhuận độc quyền cho một nhóm chủ sở hữu.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Độc quyền Nhà nước (Trường hợp EVN):</strong>
+                        <ul>
+                            <li>Sở hữu: Nhà nước (đại diện cho toàn dân).</li>
+                            <li>Mục tiêu (lý thuyết): Phục vụ lợi ích quốc gia, an ninh năng lượng, và thực hiện các nhiệm vụ chính trị - xã hội.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="trang-3">
+            <h2>[Thực tiễn] Case Study: EVN - Độc quyền Nhà nước</h2>
+
+            <h3>EVN độc quyền ở khâu nào?</h3>
+            <p>Ngành điện có 4 khâu. EVN KHÔNG độc quyền tất cả!</p>
+            
+            <div class="flowchart-placeholder">
+                
+                <div>
+                    <strong>1. Sản xuất (Phát điện)</strong><br>
+                    <span class="highlight-green">📉 ĐÃ CẠNH TRANH</span>
+                </div>
+                <div class="flowchart-arrow">⬇</div>
+                <div>
+                    <strong>2. Truyền tải điện</strong><br>
+                    <span class="highlight-red">⚡ ĐỘC QUYỀN 100%</span>
+                </div>
+                <div class="flowchart-arrow">⬇</div>
+                <div>
+                    <strong>3. Phân phối & Bán lẻ</strong><br>
+                    <span class="highlight-red">🏠 ĐỘC QUYỀN GẦN NHƯ TUYỆT ĐỐI</span>
+                </div>
+            </div>
+
+            <br>
+            <p><strong>1. Sản xuất (Phát điện): 📉 ĐÃ CẠNH TRANH.</strong></p>
+            <p>EVN không còn thống trị khâu này. Họ phải cạnh tranh mua điện trên thị trường với nhiều nhà máy tư nhân, BOT, TKV, PVN...</p>
+            <div class="fact-box">
+                <strong>Số liệu (2023):</strong> Các nguồn điện của EVN (bao gồm các GENCOs) chỉ chiếm khoảng <strong>37%</strong> tổng công suất lắp đặt của toàn hệ thống. Phần còn lại (63%) là của tư nhân, BOT, và các tập đoàn nhà nước khác.
+            </div>
+
+            <p><strong>2. Truyền tải điện: ⚡ ĐỘC QUYỀN 100%.</strong></p>
+            <p>Do Tổng công ty Truyền tải điện Quốc gia (EVNNPT) thuộc EVN quản lý.</p>
+            <div class="fact-box">
+                <strong>Tại sao?</strong> Đây là <strong>Độc quyền Tự nhiên</strong> (Natural Monopoly). Sẽ cực kỳ lãng phí và không thể quản lý nếu 2-3 công ty cùng xây dựng các đường dây 500kV song song. An ninh năng lượng đòi hỏi nhà nước phải nắm 100% khâu này.
+            </div>
+
+            <p><strong>3. Phân phối & Bán lẻ: 🏠 ĐỘC QUYỀN GẦN NHƯ TUYỆT ĐỐI.</strong></p>
+            <p>Do 5 Tổng công ty Điện lực miền (Bắc, Trung, Nam, Hà Nội, TP.HCM) thuộc EVN thực hiện, bán điện trực tiếp đến hộ gia đình và doanh nghiệp.</p>
+
+            <h3>Giá điện: EVN có tự quyết định?</h3>
+            <p><strong>Sự thật: KHÔNG.</strong></p>
+            <ul>
+                <li><strong>Ai quyết định?</strong> Giá bán lẻ điện do <strong>Nhà nước (Chính phủ, Bộ Công Thương)</strong> quy định theo một khung giá.</li>
+                <li><strong>Cơ chế:</strong> Việc điều chỉnh giá điện phải cân bằng 2 mục tiêu: (1) Chi phí đầu vào và (2) Mục tiêu ổn định kinh tế vĩ mô.</li>
+            </ul>
+            <div class="fact-box">
+                <strong>Dẫn chứng:</strong> Cả 2 lần điều chỉnh tăng giá điện trong năm 2023 (vào tháng 5 và tháng 11) đều phải có quyết định phê duyệt của Chính phủ, không phải EVN tự tăng.
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="trang-4">
+            <h2>[Phân tích] Phân tích 2 mặt: Vai trò & Hạn chế của EVN</h2>
+
+            <div class="analysis-positive">
+                <h3>📈 Mặt tích cực (Vai trò của Độc quyền Nhà nước XHCN)</h3>
+                <ol>
+                    <li><strong>Đảm bảo An ninh năng lượng:</strong><br>
+                        EVN duy trì một hệ thống điện quốc gia thống nhất, vận hành ổn định (đặc biệt là hệ thống truyền tải 500kV).
+                    </li>
+                    <li><strong>Thực hiện An sinh xã hội (Nhiệm vụ chính trị):</strong><br>
+                        Đây là điểm khác biệt lớn nhất. EVN phải đầu tư đưa điện về vùng sâu, vùng xa, hải đảo (nơi tư nhân không làm vì không có lãi).<br>
+                        <em>Số liệu:</em> Đến cuối năm 2023, 100% số xã và 99,74% số hộ dân nông thôn đã có điện.
+                    </li>
+                    <li><strong>Công cụ Điều tiết vĩ mô:</strong><br>
+                        Nhà nước "ghìm" giá điện khi giá nhiên liệu thế giới tăng để kiềm chế lạm phát. EVN phải chấp nhận gánh lỗ.
+                    </li>
+                </ol>
+            </div>
+
+            <div class="analysis-negative">
+                <h3>📉 Mặt tiêu cực (Hạn chế cố hữu của độc quyền)</h3>
+                <ol>
+                    <li><strong>Sức ì và Kém hiệu quả:</strong><br>
+                        Việc thiếu cạnh tranh (đặc biệt ở khâu bán lẻ) dễ tạo ra sự trì trệ, quan liêu, thiếu động lực cải tiến.<br>
+                        <em>Dẫn chứng:</em> Kết luận của Thanh tra Chính phủ (công bố 2023-2024) đã chỉ ra nhiều sai phạm, chậm trễ của EVN trong quản lý đầu tư.
+                    </li>
+                    <li><strong>Gánh nặng tài chính (Mâu thuẫn Kinh doanh vs. Chính trị):</strong><br>
+                        EVN bị kẹt giữa 2 nhiệm vụ: (1) Kinh doanh có lãi để tái đầu tư và (2) Thực hiện nhiệm vụ chính trị (bán điện dưới giá vốn).<br>
+                        <em>Số liệu:</em> Năm 2023, EVN báo cáo lỗ sau thuế hơn 17.000 tỷ đồng.
+                    </li>
+                    <li><strong>Thiếu minh bạch:</strong><br>
+                        Việc hạch toán chi phí chéo giữa các khâu trong nội bộ tập đoàn rất phức tạp, khiến xã hội khó giám sát giá thành thực tế.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="trang-5">
+            <h2>[Tương tác] Thử thách Lật thẻ</h2>
+            <p style="text-align: center;">(Di chuột qua các thẻ bên dưới để xem sự thật và kiểm tra kiến thức)</p>
+
+            <h3>1. Lật thẻ: "Lầm tưởng" vs. "Sự thật" về EVN</h3>
+            <div class="flip-card-container">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front myth">
+                            <strong>Lầm tưởng:</strong>
+                            <p>"EVN tự quyết định giá điện, muốn tăng bao nhiêu cũng được."</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Sự thật:</strong>
+                            <p>"SAI. Giá bán lẻ điện do Nhà nước (Chính phủ, Bộ Công Thương) quyết định và kiểm soát chặt chẽ."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front myth">
+                            <strong>Lầm tưởng:</strong>
+                            <p>"EVN độc quyền 100% toàn bộ ngành điện."</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Sự thật:</strong>
+                            <p>"SAI. EVN chỉ độc quyền 100% khâu Truyền tải. Khâu Sản xuất đã được cạnh tranh hóa."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front myth">
+                            <strong>Lầm tưởng:</strong>
+                            <p>"EVN năm nào cũng báo lãi lớn vì độc quyền."</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Sự thật:</strong>
+                            <p>"SAI. Năm 2023, EVN báo lỗ sau thuế hơn 17.000 tỷ đồng, chủ yếu do bán điện dưới giá vốn."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Lật thẻ: Kiểm tra kiến thức đã học</h3>
+            <div class="flip-card-container">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front question">
+                            <strong>Câu hỏi:</strong>
+                            <p>"Theo Lênin, cạnh tranh tự do khi phát triển đến một mức độ cao sẽ dẫn đến điều gì?"</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Đáp án:</strong>
+                            <p><strong>SỰ ĐỘC QUYỀN</strong>. (Cạnh tranh tự do dẫn đến 'cá lớn nuốt cá bé', hình thành các liên minh độc quyền)."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front question">
+                            <strong>Câu hỏi:</strong>
+                            <p>"Hình thức độc quyền nào 'chung' tất cả (sản xuất, tài chính, pháp lý)?"</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Đáp án:</strong>
+                            <p><strong>TRUST (TỜ-RỚT)</strong>. (Đây là hình thức liên kết rất chặt chẽ, các chủ cũ trở thành cổ đông chung)."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front question">
+                            <strong>Câu hỏi:</strong>
+                            <p>"EVN giữ độc quyền 100% ở khâu nào trong ngành điện?"</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Đáp án:</strong>
+                            <p><strong>TRUYỀN TẢI ĐIỆN</strong>. (Đây là độc quyền tự nhiên để đảm bảo an ninh năng lượng quốc gia)."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front question">
+                            <strong>Câu hỏi:</strong>
+                            <p>"Ai là người quyết định giá bán lẻ điện cuối cùng ở Việt Nam?"</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong>Đáp án:</strong>
+                            <p><strong>NHÀ NƯỚC</strong>. (Cụ thể là Chính phủ và Bộ Công Thương, EVN chỉ đề xuất)."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="trang-6">
+            <h2>[Phụ lục & Nhóm thực hiện]</h2>
+
+            <div class="principles">
+                <h3>Nguyên tắc sử dụng AI trong dự án</h3>
+                <p>Để đảm bảo tính liêm chính học thuật và chất lượng của sản phẩm, nhóm đã tuân thủ các nguyên tắc sử dụng AI một cách có trách nhiệm:</p>
+                <ul>
+                    <li><strong>4.1. Minh bạch:</strong> Có slide/phụ lục “AI Usage” liệt kê rõ ràng các công cụ AI đã sử dụng, mục đích sử dụng (ví dụ: tóm tắt, tạo hình ảnh, kiểm tra code), các câu lệnh (prompt) chính, kết quả do AI tạo ra và phần nhóm đã chỉnh sửa, biên soạn lại.</li>
+                    <li><strong>4.2. Có trách nhiệm:</strong> Mọi thông tin do AI cung cấp (số liệu, khái niệm, phân tích) đều được kiểm chứng chéo lại với các nguồn chính thống như giáo trình Kinh tế chính trị Mác-Lênin, các nghị quyết của Đảng, và các văn bản pháp lý, báo cáo chính thức của nhà nước. Nhóm chịu trách nhiệm hoàn toàn về nội dung cuối cùng của trang web.</li>
+                    <li><strong>4.3. Sáng tạo:</strong> AI chỉ đóng vai trò là công cụ hỗ trợ để tăng hiệu quả công việc (như hỗ trợ tạo sơ đồ luồng, lên ý tưởng cho câu hỏi quiz, tạo hình ảnh minh họa), không thay thế tư duy phản biện và sự biên soạn, phân tích của sinh viên.</li>
+                    <li><strong>4.4. Liêm chính học thuật:</strong>
+                        <ul>
+                            <li>Nhóm có cam kết bằng văn bản (trong phụ lục/slide báo cáo) khẳng định không để AI làm thay hoàn toàn bài tập.</li>
+                            <li>Có sự phân định rõ ràng trong sản phẩm giữa nội dung do AI tạo ra (output thô) và phần sinh viên tự phân tích, chỉnh sửa và biên soạn.</li>
+                            <li>Luôn đối chiếu và trích dẫn các nguồn chính thống cho những thông tin quan trọng.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="team">
+                <h3>Phân công nhiệm vụ nhóm</h3>
+                <ul>
+                    <li><strong>Gia Bảo:</strong> Lên ý tưởng, kiểm tra chất lượng chung của sản phẩm, tóm gọn nội dung bằng AI.</li>
+                    <li><strong>Thanh Trúc:</strong> Soạn nội dung chính cho các trang.</li>
+                    <li><strong>Hương Ly:</strong> Soạn câu hỏi tương tác (Lật thẻ).</li>
+                    <li><strong>Anh Vũ:</strong> Phụ trách kỹ thuật (tạo code, deploy/chạy website).</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <footer>
+            <p>Sản phẩm sáng tạo của môn Kinh tế chính trị Mác-Lênin.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
